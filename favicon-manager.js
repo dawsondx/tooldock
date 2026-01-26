@@ -159,7 +159,18 @@ class FaviconManager {
     }
   }
 
-  // 核心获取逻辑：主源 -> 备源
+  // 核心获取逻辑：直接返回 api.iowen.cn URL
+  // 避免使用 fetch/blob 导致的 CORS 和 ORB 问题
+  async fetchIcon(domain) {
+    return {
+      type: 'url',
+      data: `https://api.iowen.cn/favicon/${domain}.png`,
+      source: 'iowen'
+    };
+  }
+
+  /*
+  // 原有的复杂获取逻辑暂时屏蔽
   async fetchIcon(domain) {
     // 尝试主源 Favicon.im
     try {
@@ -175,6 +186,7 @@ class FaviconManager {
       }
     }
   }
+  */
 
   // 主源：Favicon.im
   async fetchFromPrimary(domain) {
